@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoConsult — Building Sustainability Audit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: #0F1E2C;
+      color: #1A2332;
+      min-height: 100vh;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 60px;
+      background: rgba(15, 30, 44, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #2E7D32, #43A047);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .nav-logo-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo-text span {
+      color: #43A047;
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      color: #7A9BAA;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px 60px;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(46,125,50,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(67,160,71,0.08) 0%, transparent 50%),
+        #0F1E2C;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .hero-text {
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #43A047;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+      padding: 5px 14px;
+      background: rgba(67,160,71,0.1);
+      border: 1px solid rgba(67,160,71,0.25);
+      border-radius: 20px;
+    }
+
+    .hero-title {
+      font-size: 46px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #43A047, #81C784);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: #7A9BAA;
+      line-height: 1.6;
+    }
+
+    /* ── Form card ── */
+    .form-card {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 680px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05);
+      overflow: hidden;
+    }
+
+    .form-card-header {
+      background: linear-gradient(135deg, #1B5E20, #2E7D32);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .form-card-header-icon {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .form-card-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .form-card-header p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 2px;
+    }
+
+    .form-body {
+      padding: 28px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ── Fieldsets ── */
+    .section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #43A047;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #E8F0E8;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-1 { display: flex; flex-direction: column; gap: 14px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #3D4F5C;
+    }
+
+    .req { color: #E53935; }
+    .hint { font-size: 11px; color: #9EB3BE; margin-top: -2px; }
+
+    input, select {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      font-family: inherit;
+      border: 1.5px solid #DDE6EA;
+      border-radius: 9px;
+      background: #F8FAFB;
+      color: #1A2332;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      -webkit-appearance: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #43A047;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(67,160,71,0.12);
+    }
+
+    input.error, select.error {
+      border-color: #E53935;
+      box-shadow: 0 0 0 3px rgba(229,57,53,0.1);
+    }
+
+    .error-msg {
+      font-size: 11.5px;
+      color: #E53935;
+    }
+
+    /* ── Upload ── */
+    .upload-zone {
+      border: 2px dashed #C5D8DE;
+      border-radius: 10px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: #F8FAFB;
+      transition: border-color 0.18s, background 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upload-zone:hover {
+      border-color: #43A047;
+      background: #F0F8F0;
+    }
+
+    .upload-icon { font-size: 28px; line-height: 1; }
+    .upload-title { font-size: 13.5px; font-weight: 600; color: #3D4F5C; }
+    .upload-sub { font-size: 11.5px; color: #9EB3BE; }
+    .upload-files { font-size: 12px; color: #43A047; font-weight: 500; }
+
+    .clear-btn {
+      background: none; border: none;
+      color: #E53935; font-size: 12px;
+      cursor: pointer; padding: 0;
+      font-family: inherit;
+    }
+
+    /* ── Banner ── */
+    .banner {
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .banner.success {
+      background: #F0FBF0;
+      border: 1px solid #A5D6A7;
+      color: #1B5E20;
+    }
+
+    .banner.error {
+      background: #FFF5F5;
+      border: 1px solid #FFCDD2;
+      color: #C62828;
+    }
+
+    .banner-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .banner-body { flex: 1; }
+    .banner-title { font-weight: 600; margin-bottom: 2px; }
+    .banner-msg { font-size: 12px; opacity: 0.85; white-space: pre-wrap; }
+
+    .banner-btn {
+      background: none;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Submit ── */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      background: linear-gradient(135deg, #2E7D32, #43A047);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: opacity 0.18s, transform 0.12s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 560px) {
+      .hero-title { font-size: 30px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .form-body { padding: 20px; }
+      .form-card-header { padding: 18px 20px; }
+      nav { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon">🌿</div>
+      <span class="nav-logo-text">Eco<span>Consult</span></span>
+    </a>
+    <span class="nav-badge">Sustainability Audit Tool</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-text">
+        <div class="hero-eyebrow">🌱 Powered by EcoConsult</div>
+        <h1 class="hero-title">Building Energy &amp;<br/><span>Sustainability Audit</span></h1>
+        <p class="hero-subtitle">
+          Enter your building details below to instantly generate a professional
+          preliminary energy, carbon, and retrofit report — ready to download as a PDF.
+        </p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <div class="form-card-header-icon">🏢</div>
+          <div>
+            <h2>Building Information Form</h2>
+            <p>Complete the fields below — required fields are marked with *</p>
+          </div>
+        </div>
+
+        <div class="form-body">
+
+          <div id="banner" style="display:none"></div>
+
+          <form id="auditForm" novalidate>
+
+            <!-- REQUIRED -->
+            <div class="section-label">Required Information</div>
+            <div class="grid-2">
+
+              <div class="field">
+                <label for="postal_code">Postal Code <span class="req">*</span></label>
+                <input id="postal_code" name="postal_code" type="text"
+                       placeholder="e.g. H2X 1Y4" maxlength="7" autocomplete="off" />
+                <span class="error-msg" id="err_postal_code"></span>
+              </div>
+
+              <div class="field">
+                <label for="building_type">Building Type <span class="req">*</span></label>
+                <select id="building_type" name="building_type">
+                  <option value="">— Select —</option>
+                  <option>Office</option><option>Hospital</option><option>School</option>
+                  <option>Retail</option><option>Warehouse</option><option>Hotel</option>
+                  <option>Restaurant</option><option>Residential</option>
+                </select>
+                <span class="error-msg" id="err_building_type"></span>
+              </div>
+
+              <div class="field">
+                <label for="floor_area_m2">Floor Area (m²) <span class="req">*</span></label>
+                <input id="floor_area_m2" name="floor_area_m2" type="number"
+                       placeholder="e.g. 2000" min="1" />
+                <span class="error-msg" id="err_floor_area_m2"></span>
+              </div>
+
+              <div class="field">
+                <label for="year_built">Year Built <span class="req">*</span></label>
+                <input id="year_built" name="year_built" type="number"
+                       placeholder="e.g. 1995" min="1850" max="2025" />
+                <span class="error-msg" id="err_year_built"></span>
+              </div>
+
+              <div class="field">
+                <label for="heating_system">Heating System <span class="req">*</span></label>
+                <select id="heating_system" name="heating_system">
+                  <option value="">— Select —</option>
+                  <option>Natural Gas Boiler</option><option>Natural Gas Furnace</option>
+                  <option>Electric Baseboard</option><option>Heat Pump</option>
+                  <option>District Heating</option><option>Oil Boiler</option>
+                </select>
+                <span class="error-msg" id="err_heating_system"></span>
+              </div>
+
+              <div class="field">
+                <label for="cooling_system">Cooling System <span class="req">*</span></label>
+                <select id="cooling_system" name="cooling_system">
+                  <option value="">— Select —</option>
+                  <option>Central AC</option><option>Split AC</option>
+                  <option>Chiller</option><option>No Cooling</option>
+                </select>
+                <span class="error-msg" id="err_cooling_system"></span>
+              </div>
+
+            </div>
+
+            <!-- OPTIONAL -->
+            <div class="section-label">Optional Details</div>
+            <div class="grid-2">
+
+              <div class="field">
+                <label for="lighting_type">Lighting Type</label>
+                <select id="lighting_type" name="lighting_type">
+                  <option value="">— Select (recommended) —</option>
+                  <option>Mostly LED</option><option>Mostly Fluorescent</option>
+                  <option>Mostly HID / Metal Halide</option>
+                  <option>Mixed</option><option>Unknown</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="renovation_status">Renovation Status</label>
+                <select id="renovation_status" name="renovation_status">
+                  <option value="">— Select —</option>
+                  <option value="Yes">Yes — renovated</option>
+                  <option value="No">No — original condition</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="window_to_wall_ratio">Window-to-Wall Ratio</label>
+                <span class="hint">Decimal 0–1, e.g. 0.40 = 40% glazing</span>
+                <input id="window_to_wall_ratio" name="window_to_wall_ratio" type="number"
+                       placeholder="e.g. 0.40" min="0" max="1" step="0.01" />
+                <span class="error-msg" id="err_window_to_wall_ratio"></span>
+              </div>
+
+              <div class="field">
+                <label for="structural_material">Structural Material</label>
+                <select id="structural_material" name="structural_material">
+                  <option value="">— Select —</option>
+                  <option>Concrete</option><option>Steel</option>
+                  <option>Wood Frame</option><option>Masonry</option><option>Unknown</option>
+                </select>
+              </div>
+
+            </div>
+
+            <!-- UPLOADS -->
+            <div class="section-label">Document Uploads</div>
+            <div class="field">
+              <div class="upload-zone" id="uploadZone"
+                   onclick="document.getElementById('pdfInput').click()">
+                <div class="upload-icon">📄</div>
+                <div class="upload-title">Drop PDFs here or click to browse</div>
+                <div class="upload-sub" id="uploadSub">
+                  Floor plans, MEP diagrams · PDF only · Max 20 MB each
+                </div>
+                <div class="upload-files" id="uploadFiles" style="display:none"></div>
+              </div>
+              <input type="file" id="pdfInput" accept=".pdf,application/pdf"
+                     multiple style="display:none" onchange="handleFiles(this.files)" />
+              <span class="error-msg" id="err_pdfs"></span>
+              <button type="button" class="clear-btn" id="clearBtn"
+                      style="display:none" onclick="clearFiles()">✕ Clear files</button>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="submit-btn" id="submitBtn">
+              Generate PDF Report
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>© 2025 EcoConsult. All rights reserved.</footer>
+
+<script>
+  const API = "http://localhost:8000";
+  let selectedFiles = [];
+
+  function handleFiles(fileList) {
+    selectedFiles = Array.from(fileList);
+    const errEl = document.getElementById("err_pdfs");
+    errEl.textContent = "";
+    for (const f of selectedFiles) {
+      if (!f.name.toLowerCase().endsWith(".pdf")) {
+        errEl.textContent = "Only PDF files are accepted.";
+        selectedFiles = []; return;
+      }
+      if (f.size > 20 * 1024 * 1024) {
+        errEl.textContent = `"${f.name}" exceeds the 20 MB limit.`;
+        selectedFiles = []; return;
+      }
+    }
+    const names = selectedFiles.map(f => f.name).join(", ");
+    document.getElementById("uploadSub").style.display = "none";
+    document.getElementById("uploadFiles").style.display = "block";
+    document.getElementById("uploadFiles").textContent = names;
+    document.getElementById("clearBtn").style.display = "inline";
+  }
+
+  function clearFiles() {
+    selectedFiles = [];
+    document.getElementById("pdfInput").value = "";
+    document.getElementById("uploadFiles").style.display = "none";
+    document.getElementById("uploadFiles").textContent = "";
+    document.getElementById("uploadSub").style.display = "block";
+    document.getElementById("clearBtn").style.display = "none";
+  }
+
+  function setError(field, msg) {
+    const errEl = document.getElementById("err_" + field);
+    const input = document.getElementById(field);
+    if (errEl) errEl.textContent = msg;
+    if (input) input.classList.toggle("error", !!msg);
+  }
+
+  function validate(v) {
+    let ok = true;
+    if (!v.postal_code || v.postal_code.replace(/\s/g,"").length < 3)
+      { setError("postal_code", "Required — min 3 characters."); ok = false; }
+    else setError("postal_code", "");
+
+    if (!v.building_type)
+      { setError("building_type", "Please select a building type."); ok = false; }
+    else setError("building_type", "");
+
+    const area = parseFloat(v.floor_area_m2);
+    if (!v.floor_area_m2 || isNaN(area) || area <= 0)
+      { setError("floor_area_m2", "Enter a positive number."); ok = false; }
+    else setError("floor_area_m2", "");
+
+    const year = parseInt(v.year_built, 10);
+    if (!v.year_built || isNaN(year) || year < 1850 || year > 2025)
+      { setError("year_built", "Enter a year between 1850 and 2025."); ok = false; }
+    else setError("year_built", "");
+
+    if (!v.heating_system)
+      { setError("heating_system", "Please select a heating system."); ok = false; }
+    else setError("heating_system", "");
+
+    if (!v.cooling_system)
+      { setError("cooling_system", "Please select a cooling system."); ok = false; }
+    else setError("cooling_system", "");
+
+    if (v.window_to_wall_ratio !== "") {
+      const wwr = parseFloat(v.window_to_wall_ratio);
+      if (isNaN(wwr) || wwr < 0 || wwr > 1)
+        { setError("window_to_wall_ratio", "Enter a value between 0 and 1."); ok = false; }
+      else setError("window_to_wall_ratio", "");
+    }
+    return ok;
+  }
+
+  function showBanner(type, title, msg, btnLabel, btnAction) {
+    const el = document.getElementById("banner");
+    const icon = type === "success" ? "✅" : "⚠️";
+    el.className = "banner " + type;
+    el.style.display = "flex";
+    el.innerHTML = `
+      <span class="banner-icon">${icon}</span>
+      <div class="banner-body">
+        <div class="banner-title">${title}</div>
+        <div class="banner-msg">${msg}</div>
+      </div>
+      <button class="banner-btn" onclick="${btnAction}">${btnLabel}</button>`;
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function hideBanner() {
+    document.getElementById("banner").style.display = "none";
+  }
+
+  document.getElementById("auditForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideBanner();
+
+    const form = e.target;
+    const vals = {
+      postal_code:          form.postal_code.value.trim().toUpperCase(),
+      building_type:        form.building_type.value,
+      floor_area_m2:        form.floor_area_m2.value,
+      year_built:           form.year_built.value,
+      heating_system:       form.heating_system.value,
+      cooling_system:       form.cooling_system.value,
+      lighting_type:        form.lighting_type.value,
+      renovation_status:    form.renovation_status.value,
+      window_to_wall_ratio: form.window_to_wall_ratio.value,
+      structural_material:  form.structural_material.value,
+    };
+
+    if (!validate(vals)) return;
+
+    const payload = {
+      postal_code:   vals.postal_code,
+      building_type: vals.building_type,
+      floor_area_m2: parseFloat(vals.floor_area_m2),
+      year_built:    parseInt(vals.year_built, 10),
+      heating_system:  vals.heating_system,
+      cooling_system:  vals.cooling_system,
+    };
+    if (vals.lighting_type)        payload.lighting_type        = vals.lighting_type;
+    if (vals.renovation_status)    payload.renovation_status    = vals.renovation_status;
+    if (vals.window_to_wall_ratio) payload.window_to_wall_ratio = parseFloat(vals.window_to_wall_ratio);
+    if (vals.structural_material)  payload.structural_material  = vals.structural_material;
+
+    const formData = new FormData();
+    formData.append("data", JSON.stringify(payload));
+    for (const file of selectedFiles) formData.append("pdfs", file, file.name);
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner"></div> Generating report…';
+
+    try {
+      const res = await fetch(`${API}/audit/report`, { method: "POST", body: formData });
+
+      if (!res.ok) {
+        let msg = `Server error ${res.status}`;
+        try {
+          const json = await res.json();
+          if (typeof json.detail === "string") msg = json.detail;
+          else if (json.detail?.message) msg = json.detail.message;
+        } catch {}
+        throw new Error(msg);
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const disp = res.headers.get("Content-Disposition") ?? "";
+      const match = disp.match(/filename="?([^"]+)"?/);
+      a.download = match?.[1] ?? `ecoconsult_audit_${vals.postal_code}.pdf`;
+      a.href = url;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      showBanner("success", "Report ready!",
+        "Your PDF has been downloaded. Check your downloads folder.",
+        "New audit", "location.reload()");
+    } catch (err) {
+      showBanner("error", "Request failed",
+        err.message, "Try again", "hideBanner()");
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = "Generate PDF Report";
+    }
+  });
+</script>
+</body>
+</html>
